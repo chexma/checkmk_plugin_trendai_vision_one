@@ -1,0 +1,16 @@
+title: Trend Micro Vision One: endpoints summary
+agents: trendmicro_visionone
+catalog: app/trendmicro
+license: GPLv2
+distribution: trendmicro_visionone MKP
+description:
+ Summary of all endpoints: disconnected endpoints (protection agent off or sensor
+ disconnected) as rate of the endpoints with agent or sensor, {WARN} at 5% and {CRIT} at
+ 10%; optionally only servers or desktops are rated. Endpoints with outdated agent or
+ components are {WARN} from 10%; outdated components count only after a grace period
+ (default 1 day, configurable), so pattern rollouts do not raise the rate. Isolated endpoints and other counts are shown. Data comes
+ from the special agent 'TrendAI Vision One' (Setup > Agents > Other integrations >
+ Applications), which queries the Vision One Public API v3.0.
+
+discovery:
+ One service per Vision One host.

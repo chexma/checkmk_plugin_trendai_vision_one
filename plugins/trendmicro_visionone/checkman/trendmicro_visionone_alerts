@@ -1,0 +1,14 @@
+title: Trend Micro Vision One: Workbench alerts
+agents: trendmicro_visionone
+catalog: app/trendmicro
+license: GPLv2
+distribution: trendmicro_visionone MKP
+description:
+ Counts open Workbench alerts (status Open and In Progress, created within the look-back
+ window of the special agent rule, default 30 days) by severity: critical {CRIT}, high
+ {WARN}, medium and low {OK} (configurable). The details list the newest alerts with link.
+ Data comes from the special agent 'TrendAI Vision One' (Setup > Agents > Other
+ integrations > Applications), which queries the Vision One Public API v3.0.
+
+discovery:
+ One service per Vision One host.

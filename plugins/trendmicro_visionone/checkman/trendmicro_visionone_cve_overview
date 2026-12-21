@@ -1,0 +1,15 @@
+title: Trend Micro Vision One: CVE overview
+agents: trendmicro_visionone
+catalog: app/trendmicro
+license: GPLv2
+distribution: trendmicro_visionone MKP
+description:
+ Shows the number of highly exploitable CVEs, the rate of vulnerable endpoints and the CVEs
+ on internet-facing assets. {WARN} by default (the rule option "State of a finding" can
+ raise it to {CRIT}) if at least one internet-facing asset has a CVE or the vulnerable
+ endpoint rate is above 20%. Needs CREM.
+ Data comes from the special agent 'TrendAI Vision One' (Setup > Agents > Other
+ integrations > Applications), which queries the Vision One Public API v3.0.
+
+discovery:
+ One service if the posture data is available.

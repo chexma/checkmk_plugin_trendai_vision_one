@@ -1,0 +1,21 @@
+title: Trend Micro Vision One: vulnerabilities of a host
+agents: trendmicro_visionone
+catalog: app/trendmicro
+license: GPLv2
+distribution: trendmicro_visionone MKP
+description:
+ CVEs of the device from Cyber Risk Exposure Management. Only CVEs with mitigation status
+ new or in progress are counted (configurable). Findings are {WARN} by default; the rule
+ option "State of a finding" can raise them to {CRIT}. By default a finding is at least one
+ CVE with a high event risk or exploit attempts. High global
+ exploit activity and a CVSS threshold can be switched on as additional conditions; the
+ number of CVEs with high exploit activity and the highest CVSS score are always shown.
+ Optionally {WARN} if the oldest high-risk CVE was first seen too long ago. The details list the top 10 CVEs by
+ CVSS with the affected component and whether a virtual patch exists. The service runs on
+ piggyback hosts: the special agent writes the data for a host named like the endpoint (see
+ the piggyback options of the special agent rule). Data comes from the special agent
+ 'TrendAI Vision One' (Setup > Agents > Other integrations > Applications), which queries
+ the Vision One Public API v3.0.
+
+discovery:
+ One service per piggyback host if the CVE area is available.

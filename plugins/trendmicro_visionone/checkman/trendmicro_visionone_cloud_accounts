@@ -1,0 +1,16 @@
+title: Trend Micro Vision One: cloud accounts
+agents: trendmicro_visionone
+catalog: app/trendmicro
+license: GPLv2
+distribution: trendmicro_visionone MKP
+description:
+ State of cloud accounts connected in Cloud Account Management (AWS, Azure, GCP, Alibaba,
+ OCI, OpenStack): managed {OK}, outdated {WARN}, failed {CRIT} (configurable). Data comes
+ from the special agent 'TrendAI Vision One' (Setup > Agents > Other integrations >
+ Applications), which queries the Vision One Public API v3.0.
+
+item:
+ Provider and name of the account.
+
+discovery:
+ One service per cloud account.

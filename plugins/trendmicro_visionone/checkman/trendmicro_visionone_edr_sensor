@@ -1,0 +1,15 @@
+title: Trend Micro Vision One: EDR sensor
+agents: trendmicro_visionone
+catalog: app/trendmicro
+license: GPLv2
+distribution: trendmicro_visionone MKP
+description:
+ State of the Vision One endpoint sensor: disconnected {WARN}, disabled {WARN},
+ enabling/disabling {OK} with a note, last connection older than 1/3 days {WARN}/{CRIT}.
+ The service runs on piggyback hosts: the special agent writes the data for a host named
+ like the endpoint (see the piggyback options of the special agent rule). Data comes from
+ the special agent 'TrendAI Vision One' (Setup > Agents > Other integrations >
+ Applications), which queries the Vision One Public API v3.0.
+
+discovery:
+ One service per piggyback host with an EDR sensor.

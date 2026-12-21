@@ -1,0 +1,15 @@
+title: Trend Micro Vision One: risk score of a host
+agents: trendmicro_visionone
+catalog: app/trendmicro
+license: GPLv2
+distribution: trendmicro_visionone MKP
+description:
+ Risk score of the device from Cyber Risk Exposure Management: {WARN} at 50, {CRIT} at 70.
+ Devices that are not on the high risk list are {OK}. The service runs on piggyback hosts:
+ the special agent writes the data for a host named like the endpoint (see the piggyback
+ options of the special agent rule). Data comes from the special agent 'TrendAI Vision One'
+ (Setup > Agents > Other integrations > Applications), which queries the Vision One Public
+ API v3.0.
+
+discovery:
+ One service per piggyback host if the risk area is available.

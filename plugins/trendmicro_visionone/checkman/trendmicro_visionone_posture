@@ -1,0 +1,15 @@
+title: Trend Micro Vision One: security posture
+agents: trendmicro_visionone
+catalog: app/trendmicro
+license: GPLv2
+distribution: trendmicro_visionone MKP
+description:
+ Shows the risk index of the company (Cyber Risk Exposure Management) with levels {WARN} at
+ 40 and {CRIT} at 70. The risk categories are separate services (TrendAI Risk
+ Exposure, Attack, Security Configuration). Metrics: risk index, vulnerable endpoint rate, mean time to patch, average
+ unpatched days, endpoints with legacy OS, virtual patching. Needs CREM. Data comes from
+ the special agent 'TrendAI Vision One' (Setup > Agents > Other integrations >
+ Applications), which queries the Vision One Public API v3.0.
+
+discovery:
+ One service if the posture data is available.

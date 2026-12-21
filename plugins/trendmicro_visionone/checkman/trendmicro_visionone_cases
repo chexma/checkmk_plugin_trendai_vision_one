@@ -1,0 +1,12 @@
+title: Trend Micro Vision One: cases
+agents: trendmicro_visionone
+catalog: app/trendmicro
+license: GPLv2
+distribution: trendmicro_visionone MKP
+description:
+ Counts open cases (Open, In-progress) by priority: P0 {CRIT}, P1 {WARN}, P2 and P3 {OK}
+ (configurable). Data comes from the special agent 'TrendAI Vision One' (Setup > Agents >
+ Other integrations > Applications), which queries the Vision One Public API v3.0.
+
+discovery:
+ One service per Vision One host.

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Special agent for TrendAI (Trend Micro) Vision One. The code lives in special_agent/.
+exec python3 -m cmk_addons.plugins.trendmicro_visionone.special_agent.agent_trendmicro_visionone "$@"

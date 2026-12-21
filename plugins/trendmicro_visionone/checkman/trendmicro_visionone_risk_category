@@ -1,0 +1,16 @@
+title: Trend Micro Vision One: risk category
+agents: trendmicro_visionone
+catalog: app/trendmicro
+license: GPLv2
+distribution: trendmicro_visionone MKP
+item:
+ The risk category: Exposure, Attack or Security Configuration.
+description:
+ Shows the level (low, medium, high) of a risk category of the company from Cyber Risk
+ Exposure Management. By default {WARN} if the level is high, {OK} otherwise; the state per
+ level is configurable. Needs CREM. Data comes from the special agent 'TrendAI Vision One'
+ (Setup > Agents > Other integrations > Applications), which queries the Vision One Public
+ API v3.0.
+
+discovery:
+ One service per risk category reported by Vision One.

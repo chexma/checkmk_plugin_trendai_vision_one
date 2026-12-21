@@ -1,0 +1,16 @@
+title: Trend Micro Vision One: API keys
+agents: trendmicro_visionone
+catalog: app/trendmicro
+license: GPLv2
+distribution: trendmicro_visionone MKP
+description:
+ Monitors the expiry of TrendAI API keys: {WARN} below 30 days, {CRIT} below 7 days and
+ when expired. Disabled keys are {OK} (configurable). Data comes from the special agent
+ 'TrendAI Vision One' (Setup > Agents > Other integrations > Applications), which queries
+ the Vision One Public API v3.0.
+
+item:
+ The name of the API key.
+
+discovery:
+ One service per API key (filter by regex in the special agent rule).

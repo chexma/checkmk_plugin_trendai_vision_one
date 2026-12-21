@@ -1,0 +1,16 @@
+title: Trend Micro Vision One: Kubernetes clusters
+agents: trendmicro_visionone
+catalog: app/trendmicro
+license: GPLv2
+distribution: trendmicro_visionone MKP
+description:
+ Protection status of Kubernetes clusters in Container Security: HEALTHY {OK}, WARNING
+ {WARN}, UNHEALTHY {CRIT}, UNKNOWN {UNKNOWN} (configurable). The details list the enabled
+ features. Data comes from the special agent 'TrendAI Vision One' (Setup > Agents > Other
+ integrations > Applications), which queries the Vision One Public API v3.0.
+
+item:
+ The name of the cluster.
+
+discovery:
+ One service per cluster.

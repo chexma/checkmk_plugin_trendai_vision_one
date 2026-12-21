@@ -1,0 +1,21 @@
+title: Trend Micro Vision One: endpoint agent
+agents: trendmicro_visionone
+catalog: app/trendmicro
+license: GPLv2
+distribution: trendmicro_visionone MKP
+description:
+ State of the Trend endpoint protection agent: agent off {CRIT}, last connection older than
+ 1/3 days {WARN}/{CRIT}, last scan older than 7/14 days {WARN}/{CRIT}, components outdated
+ for longer than the grace period (default 1 day, configurable; Trend Micro rolls out new
+ patterns regularly) {WARN}, agent version status update failed, end of life or OS not supported {WARN},
+ isolated endpoint {CRIT}. Required components (default: endpoint protection agent and EDR
+ sensor; optional Advanced Risk Telemetry and a product name such as Server & Workload
+ Protection): a missing one is {WARN}, so incomplete installations are noticed. Endpoints with
+ neither agent nor sensor are {WARN}. All states and the required components are
+ configurable, for example per host label trendai/endpoint_type or trendai/endpoint_group. The service runs on piggyback hosts: the special
+ agent writes the data for a host named like the endpoint (see the piggyback options of the
+ special agent rule). Data comes from the special agent 'TrendAI Vision One' (Setup >
+ Agents > Other integrations > Applications), which queries the Vision One Public API v3.0.
+
+discovery:
+ One service per piggyback host.

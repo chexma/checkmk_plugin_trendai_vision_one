@@ -1,0 +1,17 @@
+title: Trend Micro Vision One: API and data areas
+agents: trendmicro_visionone
+catalog: app/trendmicro
+license: GPLv2
+distribution: trendmicro_visionone MKP
+description:
+ Checks the connectivity of the TrendAI API (healthcheck) and the state of every data
+ area of the special agent. The service is {CRIT} if the API is not available. A data area
+ that cannot be queried is {WARN} (configurable); the agent then uses its cached data.
+ Cached data older than 3 times the cache interval is {WARN}. Areas that are not available
+ for the API key (HTTP 403, missing license or role) are {OK} with a note. Invalid API keys
+ (HTTP 401) make the special agent fail, which shows up in the Check_MK service. Data comes
+ from the special agent 'TrendAI Vision One' (Setup > Agents > Other integrations >
+ Applications), which queries the Vision One Public API v3.0.
+
+discovery:
+ One service per Vision One host.
