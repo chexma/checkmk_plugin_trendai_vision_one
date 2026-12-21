@@ -1,6 +1,6 @@
 # Installation of the TrendAI Vision One special agent
 
-Requirements: Checkmk 2.5 (tested with 2.5.0p15), Vision One Public API v3.0. The dashboards
+Requirements: Checkmk 2.5.0p1 or later (tested with 2.5.0p15), Vision One Public API v3.0. The dashboards
 use the responsive grid and need a commercial edition.
 
 ## Installation steps

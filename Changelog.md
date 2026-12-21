@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.2 - 2026-12-21
+
+- Package information: shorter title "TrendAI Vision One (Trend Micro)", updated description,
+  author contact and download URL (this repository).
+- Requires Checkmk 2.5.0p1 or later.
+
 ## 2.5.1 - 2026-12-21
 
 First release for Checkmk 2.5.

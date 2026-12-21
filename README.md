@@ -202,7 +202,7 @@ risk level, mitigation status) reduces the amount of data further.
 
 ## Requirements
 
-Checkmk 2.5 (tested with 2.5.0p15). Developed against the Vision One Public API v3.0.
+Checkmk 2.5.0p1 or later (tested with 2.5.0p15). Developed against the Vision One Public API v3.0.
 
 ## License
 
