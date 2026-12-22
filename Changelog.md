@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.5.7 - 2026-12-22
+
+- **Changed default levels** of TrendAI Vulnerabilities: WARN from 10 and CRIT from 25 CVEs with
+  high event risk (before: WARN from one, never CRIT). Exploit attempts are still WARN from one
+  CVE. For the old behavior set a rule with WARN at 1 and no CRIT level. Rules that set the
+  number of high-risk CVEs, or the older options "High event risk" or "State of a finding",
+  keep their effect.
+
 ## 2.5.6 - 2026-12-22
 
 - Dashboards: the titles of the top lists link to a view with all hosts of the list, sorted by

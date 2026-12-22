@@ -549,7 +549,7 @@ def _validate_count_levels(value: Mapping[str, object]) -> None:
         )
 
 
-def _cve_count(title: Title, warn: int) -> DictElement:
+def _cve_count(title: Title, warn: int, crit: int) -> DictElement:
     return DictElement(
         parameter_form=Dictionary(
             title=title,
@@ -564,7 +564,7 @@ def _cve_count(title: Title, warn: int) -> DictElement:
                 )
                 for key, label, value in (
                     ("warn", "WARN at", warn),
-                    ("crit", "CRIT at", warn * 10),
+                    ("crit", "CRIT at", crit),
                 )
             },
             no_elements_text=Message("Not rated"),
@@ -576,9 +576,10 @@ def _cve_count(title: Title, warn: int) -> DictElement:
 def _vulnerabilities_form() -> Dictionary:
     return Dictionary(
         help_text=Help(
-            "This service reports to the security team, so its findings are WARN by default. "
-            "CVEs are rated by their number per event risk level; the other conditions can be "
-            "limited to CVEs of certain risk levels. Missing data is never more than WARN."
+            "This service reports to the security team. CVEs are rated by their number per event "
+            "risk level (default: WARN from 10 and CRIT from 25 high-risk CVEs). The other "
+            "conditions are WARN by default and can be limited to CVEs of certain risk levels. "
+            "Missing data is never more than WARN."
         ),
         migrate=migrate_vulnerability_params,
         elements={
@@ -600,9 +601,9 @@ def _vulnerabilities_form() -> Dictionary:
                     custom_validate=(validators.LengthInRange(min_value=1),),
                 ),
             ),
-            "high_count": _cve_count(Title("Number of CVEs with high event risk"), 1),
-            "medium_count": _cve_count(Title("Number of CVEs with medium event risk"), 50),
-            "low_count": _cve_count(Title("Number of CVEs with low event risk"), 100),
+            "high_count": _cve_count(Title("Number of CVEs with high event risk"), 10, 25),
+            "medium_count": _cve_count(Title("Number of CVEs with medium event risk"), 50, 100),
+            "low_count": _cve_count(Title("Number of CVEs with low event risk"), 100, 200),
             "warn_on_exploit_high": DictElement(
                 parameter_form=BooleanChoice(
                     title=Title("High global exploit activity"),

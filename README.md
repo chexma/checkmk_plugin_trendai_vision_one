@@ -20,7 +20,7 @@ on the Checkmk host of the same name.
   not cause alarms.
 - **Security findings for the security team**: alerts, cases, posture, risk and CVE services
   carry the service label `trendai/audience:security`, so they can be notified separately
-  from operations; CVE findings are WARN by default (CRIT configurable).
+  from operations; every state can be changed per service.
 - **Optional areas**: sandbox quota, cloud accounts and Kubernetes clusters.
 - **Configurable** with check parameter rules for every service; regional API domains or a
   custom URL, API key from the Checkmk password store, HTTP proxy.
@@ -75,7 +75,7 @@ On every piggyback host (one per Vision One endpoint):
 | TrendAI EDR Sensor | disconnected or disabled WARN; last contact > 1 d / 3 d |
 | TrendAI Workbench Alerts | open alerts of this host: critical CRIT, high WARN |
 | TrendAI Risk Score | ≥ 70 WARN, ≥ 80 CRIT |
-| TrendAI Vulnerabilities | at least one CVE with high event risk or exploit attempts WARN; WARN and CRIT configurable by number of CVEs per event risk level (high, medium, low); high exploit activity and a CVSS threshold can be switched on, all conditions can be limited to certain risk levels |
+| TrendAI Vulnerabilities | ≥ 10 CVEs with high event risk WARN, ≥ 25 CRIT; exploit attempts WARN; WARN and CRIT configurable by number of CVEs per event risk level (high, medium, low); high exploit activity and a CVSS threshold can be switched on, all conditions can be limited to certain risk levels |
 
 All thresholds and states can be changed with the check parameter rules
 "TrendAI …" (Setup > Services > Service monitoring rules > Applications).

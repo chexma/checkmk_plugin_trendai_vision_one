@@ -5,18 +5,19 @@ license: GPLv2
 distribution: trendmicro_visionone MKP
 description:
  CVEs of the device from Cyber Risk Exposure Management. Only CVEs with mitigation status
- new or in progress are counted (configurable). By default the service is {WARN} if at least
- one CVE has a high event risk or exploit attempts. The number of CVEs with high, medium and
- low event risk can each have a {WARN} and a {CRIT} level; medium and low are not rated by
- default. High global exploit activity, a CVSS threshold and the age of the oldest high-risk
- CVE can be switched on as additional conditions. These conditions and the exploit attempts
- are {WARN} by default ({CRIT} configurable). Exploit attempts, exploit activity and CVSS can
- be limited to CVEs of certain event risk levels, for example to ignore medium and low CVEs.
- All numbers are always shown. The details list the top 10 CVEs by CVSS with the affected component and whether a virtual patch exists. The service runs on
- piggyback hosts: the special agent writes the data for a host named like the endpoint (see
- the piggyback options of the special agent rule). Data comes from the special agent
- 'TrendAI Vision One' (Setup > Agents > Other integrations > Applications), which queries
- the Vision One Public API v3.0.
+ new or in progress are counted (configurable). By default the service is {WARN} from 10 and
+ {CRIT} from 25 CVEs with a high event risk, and {WARN} if there were exploit attempts for
+ at least one CVE. The number of CVEs with high, medium and low event risk can each have a
+ {WARN} and a {CRIT} level; medium and low are not rated by default. High global exploit
+ activity, a CVSS threshold and the age of the oldest high-risk CVE can be switched on as
+ additional conditions. These conditions and the exploit attempts are {WARN} by default
+ ({CRIT} configurable). Exploit attempts, exploit activity and CVSS can be limited to CVEs
+ of certain event risk levels, for example to ignore medium and low CVEs. All numbers are
+ always shown. The details list the top 10 CVEs by CVSS with the affected component and
+ whether a virtual patch exists. The service runs on piggyback hosts: the special agent
+ writes the data for a host named like the endpoint (see the piggyback options of the
+ special agent rule). Data comes from the special agent 'TrendAI Vision One' (Setup > Agents
+ > Other integrations > Applications), which queries the Vision One Public API v3.0.
 
 discovery:
  One service per piggyback host if the CVE area is available.

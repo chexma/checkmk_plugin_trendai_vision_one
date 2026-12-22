@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """TrendAI Risk Score and TrendAI Vulnerabilities (piggyback hosts, CREM data).
 
-TrendAI Vulnerabilities reports to the security team: by default every finding is WARN, CRIT
-only if a rule says so (CVE counts per risk level, state of the other conditions).
+TrendAI Vulnerabilities reports to the security team: WARN and CRIT by the number of high-risk
+CVEs (default 10 and 25); the other conditions are WARN, CRIT only if a rule says so.
 """
 
 from collections.abc import Collection, Iterable, Mapping
@@ -76,7 +76,7 @@ check_plugin_trendmicro_visionone_host_risk = CheckPlugin(
 STATUS_NAMES = {"in_progress": "inProgress"}
 VULNERABILITY_DEFAULTS = {
     "mitigation_statuses": ["new", "in_progress"],
-    "high_count": {"warn": 1},
+    "high_count": {"warn": 10, "crit": 25},
     "medium_count": {},
     "low_count": {},
     "warn_on_exploit_high": False,
