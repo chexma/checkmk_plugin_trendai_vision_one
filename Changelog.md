@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.5.6 - 2026-12-22
+
+- Dashboards: the titles of the top lists link to a view with all hosts of the list, sorted by
+  the same value.
+- TrendAI Vulnerabilities: WARN and CRIT levels for the number of CVEs with high, medium and low
+  event risk, each optional. Default as before: WARN from one high-risk CVE, medium and low are
+  not rated.
+- TrendAI Vulnerabilities: exploit attempts, high global exploit activity and the CVSS threshold
+  can be limited to CVEs of certain event risk levels, for example to ignore medium and low
+  CVEs completely. After the update this takes effect with the next CVE query (cache interval,
+  60 minutes by default).
+- The rule options "High event risk" and "State of a finding" of this service are replaced.
+  Existing rules keep their effect and are converted when they are saved again.
+
 ## 2.5.5 - 2026-12-22
 
 - TrendAI Risk Score: real risk scores for all endpoints with agent or sensor. The agent now

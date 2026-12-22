@@ -520,16 +520,20 @@ def reduce_cve_device(device: Mapping[str, Any]) -> dict:
                 "exploited": 0,
                 "cvss_max": 0.0,
                 "oldest_high": None,
+                # the values that can be rated for selected risk levels only
+                "by_risk": {},
             },
+        )
+        level = agg["by_risk"].setdefault(
+            risk or "unknown", {"exploit_high": 0, "exploited": 0, "cvss_max": 0.0}
         )
         agg["count"] += 1
         if risk in ("high", "medium", "low"):
             agg[f"risk_{risk}"] += 1
-        if rec.get("globalExploitActivityLevel") == "high":
-            agg["exploit_high"] += 1
-        if attempts > 0:
-            agg["exploited"] += 1
-        agg["cvss_max"] = max(agg["cvss_max"], cvss)
+        for target in (agg, level):
+            target["exploit_high"] += rec.get("globalExploitActivityLevel") == "high"
+            target["exploited"] += attempts > 0
+            target["cvss_max"] = max(target["cvss_max"], cvss)
         if risk == "high" and first_seen is not None:
             oldest = agg["oldest_high"]
             agg["oldest_high"] = first_seen if oldest is None else min(oldest, first_seen)

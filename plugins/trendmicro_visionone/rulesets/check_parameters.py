@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Check parameter rulesets of the Vision One services."""
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 
-from cmk.rulesets.v1 import Help, Label, Title
+from cmk.rulesets.v1 import Help, Label, Message, Title
 from cmk.rulesets.v1.form_specs import (
     BooleanChoice,
     CascadingSingleChoice,
@@ -16,6 +16,7 @@ from cmk.rulesets.v1.form_specs import (
     Float,
     FormSpec,
     InputHint,
+    Integer,
     LevelDirection,
     MultipleChoice,
     MultipleChoiceElement,
@@ -34,6 +35,9 @@ from cmk.rulesets.v1.rule_specs import (
     HostAndItemCondition,
     HostCondition,
     Topic,
+)
+from cmk_addons.plugins.trendmicro_visionone.lib.vulnerability_params import (
+    migrate_vulnerability_params,
 )
 
 DAYS = [TimeMagnitude.DAY, TimeMagnitude.HOUR]
@@ -537,11 +541,47 @@ rule_spec_trendmicro_visionone_risk_score = _vision_one_host(
 )
 
 
+def _validate_count_levels(value: Mapping[str, object]) -> None:
+    warn, crit = value.get("warn"), value.get("crit")
+    if isinstance(warn, int) and isinstance(crit, int) and crit < warn:
+        raise validators.ValidationError(
+            Message("The CRIT level must not be lower than the WARN level.")
+        )
+
+
+def _cve_count(title: Title, warn: int) -> DictElement:
+    return DictElement(
+        parameter_form=Dictionary(
+            title=title,
+            help_text=Help("Without WARN and CRIT the number is only shown, not rated."),
+            elements={
+                key: DictElement(
+                    parameter_form=Integer(
+                        title=Title(label),
+                        prefill=DefaultValue(value),
+                        custom_validate=(validators.NumberInRange(min_value=1),),
+                    )
+                )
+                for key, label, value in (
+                    ("warn", "WARN at", warn),
+                    ("crit", "CRIT at", warn * 10),
+                )
+            },
+            no_elements_text=Message("Not rated"),
+            custom_validate=(_validate_count_levels,),
+        ),
+    )
+
+
 def _vulnerabilities_form() -> Dictionary:
     return Dictionary(
-        help_text=FINDINGS_HELP,
+        help_text=Help(
+            "This service reports to the security team, so its findings are WARN by default. "
+            "CVEs are rated by their number per event risk level; the other conditions can be "
+            "limited to CVEs of certain risk levels. Missing data is never more than WARN."
+        ),
+        migrate=migrate_vulnerability_params,
         elements={
-            "finding_state": _finding_state(),
             "mitigation_statuses": DictElement(
                 parameter_form=MultipleChoice(
                     title=Title("Count CVEs with mitigation status"),
@@ -560,24 +600,20 @@ def _vulnerabilities_form() -> Dictionary:
                     custom_validate=(validators.LengthInRange(min_value=1),),
                 ),
             ),
-            "warn_on_high_risk": DictElement(
-                parameter_form=BooleanChoice(
-                    title=Title("High event risk"),
-                    label=Label("WARN if at least one CVE has event risk level high"),
-                    prefill=DefaultValue(True),
-                ),
-            ),
+            "high_count": _cve_count(Title("Number of CVEs with high event risk"), 1),
+            "medium_count": _cve_count(Title("Number of CVEs with medium event risk"), 50),
+            "low_count": _cve_count(Title("Number of CVEs with low event risk"), 100),
             "warn_on_exploit_high": DictElement(
                 parameter_form=BooleanChoice(
                     title=Title("High global exploit activity"),
-                    label=Label("WARN if at least one CVE is exploited a lot worldwide"),
+                    label=Label("Finding if at least one CVE is exploited a lot worldwide"),
                     prefill=DefaultValue(False),
                 ),
             ),
             "warn_on_exploited": DictElement(
                 parameter_form=BooleanChoice(
                     title=Title("Exploit attempts"),
-                    label=Label("WARN if exploit attempts were seen for at least one CVE"),
+                    label=Label("Finding if exploit attempts were seen for at least one CVE"),
                     prefill=DefaultValue(True),
                 ),
             ),
@@ -592,6 +628,38 @@ def _vulnerabilities_form() -> Dictionary:
                 Title("Age of the oldest high-risk CVE"),
                 TimeSpan(displayed_magnitudes=DAYS, prefill=InputHint(30 * 86400.0)),
                 False,
+            ),
+            "condition_levels": DictElement(
+                parameter_form=MultipleChoice(
+                    title=Title("Event risk levels for exploit attempts, activity and CVSS"),
+                    help_text=Help(
+                        "Only CVEs with these event risk levels are rated by the conditions "
+                        "exploit attempts, high global exploit activity and CVSS score. Select "
+                        "only 'High' to ignore medium and low CVEs. All CVEs are still shown."
+                    ),
+                    elements=[
+                        MultipleChoiceElement(name="high", title=Title("High")),
+                        MultipleChoiceElement(name="medium", title=Title("Medium")),
+                        MultipleChoiceElement(name="low", title=Title("Low")),
+                    ],
+                    prefill=DefaultValue(["high", "medium", "low"]),
+                    custom_validate=(validators.LengthInRange(min_value=1),),
+                ),
+            ),
+            "condition_state": DictElement(
+                parameter_form=SingleChoice(
+                    title=Title("State of the other conditions"),
+                    help_text=Help(
+                        "State if exploit attempts, high global exploit activity, the CVSS score "
+                        "or the age of the oldest high-risk CVE is a finding. The numbers of "
+                        "CVEs have their own WARN and CRIT levels. Default: WARN."
+                    ),
+                    elements=[
+                        SingleChoiceElement(name="warn", title=Title("WARN")),
+                        SingleChoiceElement(name="crit", title=Title("CRIT")),
+                    ],
+                    prefill=DefaultValue("warn"),
+                ),
             ),
         },
     )

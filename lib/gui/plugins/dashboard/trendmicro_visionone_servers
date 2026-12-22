@@ -26,7 +26,7 @@
                                                              'trendai',
                                                              'vision one'],
                                   'mandatory_context_filters': [],
-                                  'mtime': 1797884716,
+                                  'mtime': 1797934808,
                                   'name': 'trendmicro_visionone_servers',
                                   'packaged': False,
                                   'public': False,
@@ -103,7 +103,7 @@
                                                                     'of '
                                                                     'endpoint '
                                                                     'services',
-                                                           'title_url': 'view.py?view_name=svcproblems&service_regex=%5ETrendAI+&host_labels_count=1&host_labels_1_vs_count=1&host_labels_1_bool=and&host_labels_indexof_1=1&host_labels_1_vs_1_bool=and&host_labels_1_vs_1_vs=trendai%2Fendpoint_type%3Aserver&host_labels_1_vs_indexof_1=1',
+                                                           'title_url': 'view.py?view_name=svcproblems&filled_in=filter&service_regex=%5ETrendAI+&host_labels_count=1&host_labels_1_vs_count=1&host_labels_1_bool=and&host_labels_indexof_1=1&host_labels_1_vs_1_bool=and&host_labels_1_vs_1_vs=trendai%2Fendpoint_type%3Aserver&host_labels_1_vs_indexof_1=1',
                                                            'type': 'linked_view'},
                                               'service_stats': {'background': True,
                                                                 'context': {'serviceregex': {'neg_service_regex': '',
@@ -179,6 +179,7 @@
                                                            'title': 'Most '
                                                                     'high-risk '
                                                                     'CVEs',
+                                                           'title_url': 'view.py?view_name=servicedesc&service=TrendAI+Vulnerabilities&sort=-svc_perf_val01&host_labels_count=1&host_labels_1_vs_count=1&host_labels_1_bool=and&host_labels_indexof_1=1&host_labels_1_vs_1_bool=and&host_labels_1_vs_1_vs=trendai%2Fendpoint_type%3Aserver&host_labels_1_vs_indexof_1=1',
                                                            'type': 'top_list'},
                                               'top_exploit_high': {'background': True,
                                                                    'columns': {'show_bar_visualization': True},
@@ -229,6 +230,7 @@
                                                                             'global '
                                                                             'exploit '
                                                                             'activity',
+                                                                   'title_url': 'view.py?view_name=servicedesc&service=TrendAI+Vulnerabilities&sort=-svc_perf_val04&host_labels_count=1&host_labels_1_vs_count=1&host_labels_1_bool=and&host_labels_indexof_1=1&host_labels_1_vs_1_bool=and&host_labels_1_vs_1_vs=trendai%2Fendpoint_type%3Aserver&host_labels_1_vs_indexof_1=1',
                                                                    'type': 'top_list'},
                                               'top_max_cvss': {'background': True,
                                                                'columns': {'show_bar_visualization': True},
@@ -275,6 +277,7 @@
                                                                'title': 'Highest '
                                                                         'CVSS '
                                                                         'score',
+                                                               'title_url': 'view.py?view_name=servicedesc&service=TrendAI+Vulnerabilities&sort=-svc_perf_val06&host_labels_count=1&host_labels_1_vs_count=1&host_labels_1_bool=and&host_labels_indexof_1=1&host_labels_1_vs_1_bool=and&host_labels_1_vs_1_vs=trendai%2Fendpoint_type%3Aserver&host_labels_1_vs_indexof_1=1',
                                                                'type': 'top_list'},
                                               'top_offline': {'background': True,
                                                               'columns': {'show_bar_visualization': True},
@@ -322,6 +325,7 @@
                                                                        'without '
                                                                        'contact '
                                                                        '(longest)',
+                                                              'title_url': 'view.py?view_name=servicedesc&service=TrendAI+Agent&sort=-svc_perf_val01&host_labels_count=1&host_labels_1_vs_count=1&host_labels_1_bool=and&host_labels_indexof_1=1&host_labels_1_vs_1_bool=and&host_labels_1_vs_1_vs=trendai%2Fendpoint_type%3Aserver&host_labels_1_vs_indexof_1=1',
                                                               'type': 'top_list'},
                                               'top_risk': {'background': True,
                                                            'columns': {'show_bar_visualization': True},
@@ -369,6 +373,7 @@
                                                            'title': 'Highest '
                                                                     'risk '
                                                                     'scores',
+                                                           'title_url': 'view.py?view_name=servicedesc&service=TrendAI+Risk+Score&sort=-svc_perf_val01&host_labels_count=1&host_labels_1_vs_count=1&host_labels_1_bool=and&host_labels_indexof_1=1&host_labels_1_vs_1_bool=and&host_labels_1_vs_1_vs=trendai%2Fendpoint_type%3Aserver&host_labels_1_vs_indexof_1=1',
                                                            'type': 'top_list'},
                                               'top_scan': {'background': True,
                                                            'columns': {'show_bar_visualization': True},
@@ -416,6 +421,7 @@
                                                                     'time '
                                                                     'since '
                                                                     'last scan',
+                                                           'title_url': 'view.py?view_name=servicedesc&service=TrendAI+Agent&sort=-svc_perf_val02&host_labels_count=1&host_labels_1_vs_count=1&host_labels_1_bool=and&host_labels_indexof_1=1&host_labels_1_vs_1_bool=and&host_labels_1_vs_1_vs=trendai%2Fendpoint_type%3Aserver&host_labels_1_vs_indexof_1=1',
                                                            'type': 'top_list'},
                                               'warn': {'background': True,
                                                        'context': {'serviceregex': {'neg_service_regex': '',

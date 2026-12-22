@@ -75,7 +75,7 @@ On every piggyback host (one per Vision One endpoint):
 | TrendAI EDR Sensor | disconnected or disabled WARN; last contact > 1 d / 3 d |
 | TrendAI Workbench Alerts | open alerts of this host: critical CRIT, high WARN |
 | TrendAI Risk Score | ≥ 70 WARN, ≥ 80 CRIT |
-| TrendAI Vulnerabilities | WARN by default (CRIT configurable): CVE with high event risk or exploit attempts (high exploit activity and a CVSS threshold can be switched on) |
+| TrendAI Vulnerabilities | at least one CVE with high event risk or exploit attempts WARN; WARN and CRIT configurable by number of CVEs per event risk level (high, medium, low); high exploit activity and a CVSS threshold can be switched on, all conditions can be limited to certain risk levels |
 
 All thresholds and states can be changed with the check parameter rules
 "TrendAI …" (Setup > Services > Service monitoring rules > Applications).
@@ -85,6 +85,7 @@ All thresholds and states can be changed with the check parameter rules
 The MKP ships four dashboards (Monitor > Applications). They use the responsive grid and the
 top lists, bar charts, graphs and scatterplot need a commercial edition. Users need the
 permission *See packaged dashboards* (granted to all roles by default).
+The titles of the top lists link to a view with all hosts, sorted by the same value.
 
 | Dashboard | Content |
 |---|---|

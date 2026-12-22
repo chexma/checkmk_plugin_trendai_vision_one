@@ -42,7 +42,7 @@
                                                                 'trendai',
                                                                 'vision one'],
                                      'mandatory_context_filters': [],
-                                     'mtime': 1797930014,
+                                     'mtime': 1797934804,
                                      'name': 'trendmicro_visionone_protection',
                                      'packaged': False,
                                      'public': False,
@@ -420,6 +420,7 @@
                                                                           'without '
                                                                           'contact '
                                                                           '(longest)',
+                                                                 'title_url': 'view.py?view_name=servicedesc&service=TrendAI+Agent&sort=-svc_perf_val01&host_labels_count=1&host_labels_1_vs_count=1&host_labels_1_bool=and&host_labels_indexof_1=1&host_labels_1_vs_1_bool=and&host_labels_1_vs_1_vs=trendai%2Fendpoint%3Ayes&host_labels_1_vs_indexof_1=1',
                                                                  'type': 'top_list'},
                                                  'top_scan': {'background': True,
                                                               'columns': {'show_bar_visualization': True},
@@ -468,4 +469,5 @@
                                                                        'since '
                                                                        'last '
                                                                        'scan',
+                                                              'title_url': 'view.py?view_name=servicedesc&service=TrendAI+Agent&sort=-svc_perf_val02&host_labels_count=1&host_labels_1_vs_count=1&host_labels_1_bool=and&host_labels_indexof_1=1&host_labels_1_vs_1_bool=and&host_labels_1_vs_1_vs=trendai%2Fendpoint%3Ayes&host_labels_1_vs_indexof_1=1',
                                                               'type': 'top_list'}}}}
