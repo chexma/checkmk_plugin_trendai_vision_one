@@ -49,6 +49,10 @@ The [dashboards](#dashboards) with fictitious demo data:
 
 ![Dashboard Servers: service states, top lists and problems of the endpoint services](screenshots/dashboard-servers.png)
 
+**TrendAI Vision One - Coverage**
+
+![Dashboard Coverage: Windows and Linux hosts not in Vision One, endpoints without endpoint protection agent or EDR sensor](screenshots/dashboard-coverage.png)
+
 ## Services
 
 On the Vision One host (the host with the special agent rule):
