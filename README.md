@@ -30,8 +30,8 @@ on the Checkmk host of the same name.
   rules, views and notifications.
 - **HW/SW inventory** of the endpoints (endpoint data, agent, endpoint protection, EDR
   sensor) and of the tenant.
-- **Metrics and graphs** for all counters and scores, plus **four dashboards**: overview,
-  Protection & Patching, Servers and Clients.
+- **Metrics and graphs** for all counters and scores, plus **five dashboards**: overview,
+  Protection & Patching, Servers, Clients and Coverage (hosts without agent).
 
 ### Screenshots
 
@@ -82,7 +82,7 @@ All thresholds and states can be changed with the check parameter rules
 
 ## Dashboards
 
-The MKP ships four dashboards (Monitor > Applications). They use the responsive grid and the
+The MKP ships five dashboards (Monitor > Applications). They use the responsive grid and the
 top lists, bar charts, graphs and scatterplot need a commercial edition. Users need the
 permission *See packaged dashboards* (granted to all roles by default).
 The titles of the top lists link to a view with all hosts, sorted by the same value.
@@ -93,9 +93,21 @@ The titles of the top lists link to a view with all hosts, sorted by the same va
 | TrendAI Vision One - Protection & Patching | Protection gaps, patch times, assessment coverage, legacy OS, outdated and isolated endpoints, agents without contact, scan age, list of all endpoints without agent or sensor |
 | TrendAI Vision One - Servers | Endpoint services of hosts with label `trendai/endpoint_type:server` |
 | TrendAI Vision One - Clients | Endpoint services of hosts with label `trendai/endpoint_type:desktop` |
+| TrendAI Vision One - Coverage | Windows and Linux hosts monitored by Checkmk that are not in Vision One, endpoints without endpoint protection agent or EDR sensor |
 
 The server and client dashboards rely on the host labels below, so the piggyback hosts need a
 service discovery (for example the DCD option "Discover services during creation").
+
+The Coverage dashboard compares host labels: a host with `cmk/os_family:windows` or `:linux`
+(set by the Checkmk agent) but without `trendai/endpoint:yes` is not in Vision One.
+
+- The host names in Checkmk and Vision One must match (piggyback host name options and
+  translation), otherwise a protected host is listed as missing.
+- With a limit on endpoint types or groups in the agent rule, the endpoints left out are listed
+  as missing, too.
+- Hosts without Checkmk agent are not listed. Labels change with the service discovery.
+- Hosts that need no agent, such as appliances: set the host label `trendai/exempt:yes` to
+  leave them out of the lists.
 
 ## Labels
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.8 - 2026-12-22
+
+- New dashboard "TrendAI Vision One - Coverage": Windows and Linux hosts monitored by Checkmk
+  that are not in Vision One, and endpoints without endpoint protection agent or EDR sensor.
+  Hosts with the label `trendai/exempt:yes` are left out of the lists.
+
 ## 2.5.7 - 2026-12-22
 
 - **Changed default levels** of TrendAI Vulnerabilities: WARN from 10 and CRIT from 25 CVEs with
