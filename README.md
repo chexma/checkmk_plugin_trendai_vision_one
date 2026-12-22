@@ -80,6 +80,20 @@ permission *See packaged dashboards* (granted to all roles by default).
 The server and client dashboards rely on the host labels below, so the piggyback hosts need a
 service discovery (for example the DCD option "Discover services during creation").
 
+The screenshots show fictitious demo data.
+
+**TrendAI Vision One**
+
+![Dashboard TrendAI Vision One: service states, top lists, risk categories, key figures, alerts, cases and risk distribution](screenshots/dashboard-overview.png)
+
+**TrendAI Vision One - Protection & Patching**
+
+![Dashboard Protection & Patching: protection gaps, patch times, key figures, top lists and endpoints without agent or sensor](screenshots/dashboard-protection-patching.png)
+
+**TrendAI Vision One - Servers** (the Clients dashboard has the same layout)
+
+![Dashboard Servers: service states, top lists and problems of the endpoint services](screenshots/dashboard-servers.png)
+
 ## Labels
 
 All labels use the prefix `trendai/`. They only carry stable properties; changing values such
