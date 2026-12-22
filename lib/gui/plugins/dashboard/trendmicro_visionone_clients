@@ -26,7 +26,7 @@
                                                              'trendai',
                                                              'vision one'],
                                   'mandatory_context_filters': [],
-                                  'mtime': 1797876039,
+                                  'mtime': 1797884718,
                                   'name': 'trendmicro_visionone_clients',
                                   'packaged': False,
                                   'public': False,

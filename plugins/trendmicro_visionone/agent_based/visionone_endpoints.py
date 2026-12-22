@@ -149,6 +149,31 @@ def _check_endpoints_summary(
             notice=f"{type_name}: {counts.get('total', 0)} total, "
             f"{counts.get('managed', 0)} managed, {counts.get('disconnected', 0)} disconnected",
         )
+    yield from _risk_distribution(section.get("risk"))
+
+
+RISK_BAND_TEXT = (
+    ("high", "risk score 70 or more"),
+    ("medium", "50 to 69"),
+    ("low", "1 to 49"),
+    ("none", "0"),
+)
+
+
+def _risk_distribution(risk: Mapping[str, Any] | None) -> CheckResult:
+    """Endpoints per risk band (informational; the scores are rated by TrendAI Risk Score)."""
+    if not risk or not risk.get("count"):
+        return
+    for band, _text in RISK_BAND_TEXT:
+        yield Metric(f"tmv1_endpoints_risk_{band}", float(risk.get(band) or 0))
+    bands = ", ".join(f"{text}: {risk.get(band) or 0}" for band, text in RISK_BAND_TEXT)
+    yield Result(state=State.OK, notice=f"Endpoints by {bands}")
+    if (mean := risk.get("mean")) is not None:
+        yield Metric("tmv1_endpoints_risk_mean", float(mean))
+        yield Result(
+            state=State.OK,
+            notice=f"Mean risk score of {risk['count']} endpoints: {float(mean):.1f}",
+        )
 
 
 check_plugin_trendmicro_visionone_endpoints = CheckPlugin(

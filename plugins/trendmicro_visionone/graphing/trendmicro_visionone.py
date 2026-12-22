@@ -216,6 +216,52 @@ metric_tmv1_endpoints_no_agent = Metric(
     unit=COUNT,
     color=Color.GRAY,
 )
+metric_tmv1_endpoints_risk_high = Metric(
+    name="tmv1_endpoints_risk_high",
+    title=Title("Endpoints with risk score 70 or more"),
+    unit=COUNT,
+    color=Color.RED,
+)
+metric_tmv1_endpoints_risk_medium = Metric(
+    name="tmv1_endpoints_risk_medium",
+    title=Title("Endpoints with risk score 50 to 69"),
+    unit=COUNT,
+    color=Color.ORANGE,
+)
+metric_tmv1_endpoints_risk_low = Metric(
+    name="tmv1_endpoints_risk_low",
+    title=Title("Endpoints with risk score 1 to 49"),
+    unit=COUNT,
+    color=Color.YELLOW,
+)
+metric_tmv1_endpoints_risk_none = Metric(
+    name="tmv1_endpoints_risk_none",
+    title=Title("Endpoints with risk score 0"),
+    unit=COUNT,
+    color=Color.GREEN,
+)
+metric_tmv1_endpoints_risk_mean = Metric(
+    name="tmv1_endpoints_risk_mean",
+    title=Title("Mean risk score of all endpoints"),
+    unit=COUNT,
+    color=Color.BLUE,
+)
+graph_tmv1_risk_distribution = Graph(
+    name="tmv1_risk_distribution",
+    title=Title("Endpoint risk distribution"),
+    compound_lines=[
+        "tmv1_endpoints_risk_high",
+        "tmv1_endpoints_risk_medium",
+        "tmv1_endpoints_risk_low",
+        "tmv1_endpoints_risk_none",
+    ],
+)
+graph_tmv1_risk_mean = Graph(
+    name="tmv1_risk_mean",
+    title=Title("Mean risk score of all endpoints"),
+    simple_lines=["tmv1_endpoints_risk_mean"],
+    minimal_range=MinimalRange(0, 100),
+)
 graph_tmv1_protection_gaps = Graph(
     name="tmv1_protection_gaps",
     title=Title("Protection gaps"),

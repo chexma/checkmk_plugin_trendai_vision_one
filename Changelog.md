@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.5.3 - 2026-12-21
+
+- Risk distribution of the endpoints: the service TrendAI Endpoints counts the endpoints by
+  risk score (0, 1-49, 50-69, 70 or more) and reports the mean risk score of all endpoints
+  as metrics (graphs "Endpoint risk distribution" and "Mean risk score of all endpoints").
+- Dashboard TrendAI Vision One: the graph "Endpoint risk distribution" replaces the
+  scatterplot "Risk scores of all endpoints". The Checkmk scatterplot leaves out endpoints
+  with risk score 0 and excludes them from mean and median, so it showed only a few
+  endpoints and far too high averages.
+
 ## 2.5.2 - 2026-12-21
 
 - Package information: shorter title "TrendAI Vision One (Trend Micro)", updated description,

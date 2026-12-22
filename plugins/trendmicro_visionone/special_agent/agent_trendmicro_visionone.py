@@ -920,6 +920,25 @@ def summarize_endpoints(endpoints: Sequence[Mapping[str, Any]], duplicates: int)
     return summary
 
 
+# Risk score bands of the endpoint risk distribution; they match the default levels of the
+# service TrendAI Risk Score (WARN 50, CRIT 70).
+RISK_BANDS = (("high", 70), ("medium", 50), ("low", 1), ("none", 0))
+
+
+def risk_distribution(scores: Iterable[object]) -> dict:
+    """Endpoints per risk band and the mean over all endpoints with a risk score (0 included,
+    unlike the average scatterplot of Checkmk, which drops zeros)."""
+    values = [float(s) for s in scores if isinstance(s, (int, float))]
+    counts = {band: 0 for band, _ in RISK_BANDS}
+    for value in values:
+        counts[next(band for band, low in RISK_BANDS if value >= low)] += 1
+    return {
+        **counts,
+        "count": len(values),
+        "mean": round(sum(values) / len(values), 1) if values else None,
+    }
+
+
 def _brief_alert(alert: Mapping[str, Any]) -> dict:
     return {
         k: alert.get(k) for k in ("id", "model", "score", "severity", "status", "created", "link")
@@ -969,8 +988,11 @@ def build_output(cfg: Config, results: Mapping[str, AreaResult], requests_made: 
             payload["error"] = health.error
         lines += section("health", payload)
 
-    if data("endpoints") is not None:
-        lines += section("endpoints_summary", summarize_endpoints(endpoints, host_map.duplicates))
+    summary = (
+        summarize_endpoints(endpoints, host_map.duplicates)
+        if data("endpoints") is not None
+        else None
+    )
 
     host_alerts: dict[str, list[dict]] = {}
     if (alerts := data("alerts")) is not None:
@@ -1029,6 +1051,11 @@ def build_output(cfg: Config, results: Mapping[str, AreaResult], requests_made: 
                 if prefer:
                     host_risk[pb] = dev
         stats["unmatched_risk_devices"] = unmatched
+        if summary is not None:
+            # only endpoints of this tenant view (endpoint type/group filter), one per host
+            summary["risk"] = risk_distribution(d.get("score") for d in host_risk.values())
+    if summary is not None:
+        lines += section("endpoints_summary", summary)
 
     host_cves: dict[str, dict] = {}
     if (cves := data("cves")) is not None:

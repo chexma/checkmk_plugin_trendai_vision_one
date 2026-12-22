@@ -1,10 +1,8 @@
 # TrendAI Vision One special agent for Checkmk 2.5
 
-Checkmk 2.5 special agent `agent_trendmicro_visionone` for **TrendAI (Trend Micro) Vision One**,
-Public API v3.0. It monitors the tenant on one Checkmk host and every endpoint via **piggyback**
+Checkmk 2.5 special agent for **TrendAI (Trend Micro) Vision One**.
+It monitors the tenant on one Checkmk host and every endpoint via **piggyback**
 on the Checkmk host of the same name.
-
-Read-only: the agent never changes anything in Vision One.
 
 ## Features
 
@@ -48,7 +46,7 @@ On the Vision One host (the host with the special agent rule):
 | TrendAI CVE Overview | WARN by default (CRIT configurable): internet-facing CVEs, vulnerable endpoint rate > 20 % |
 | TrendAI Workbench Alerts | open alerts: critical CRIT, high WARN |
 | TrendAI Cases | open cases: P0 CRIT, P1 WARN |
-| TrendAI Endpoints | disconnected ≥ 5 % WARN, ≥ 10 % CRIT (optionally servers only); outdated ≥ 10 % WARN (outdated components after a grace period of 1 d) |
+| TrendAI Endpoints | disconnected ≥ 5 % WARN, ≥ 10 % CRIT (optionally servers only); outdated ≥ 10 % WARN (outdated components after a grace period of 1 d); risk distribution of the endpoints (metrics only) |
 | TrendAI Sandbox Quota | remaining < 20 % WARN, < 10 % CRIT (area off by default) |
 | TrendAI Cloud Account *provider name* | managed OK, outdated WARN, failed CRIT (area off by default) |
 | TrendAI K8s Cluster *name* | HEALTHY OK, WARNING WARN, UNHEALTHY CRIT (area off by default) |
@@ -74,7 +72,7 @@ permission *See packaged dashboards* (granted to all roles by default).
 
 | Dashboard | Content |
 |---|---|
-| TrendAI Vision One | Current situation: service statistics, top 10 risk scores, high-risk CVEs and CVSS scores of all endpoints, risk categories, risk index, exploitable, vulnerable and internet-facing CVEs, workbench alerts, open cases, risk scores of all endpoints |
+| TrendAI Vision One | Current situation: service statistics, top 10 risk scores, high-risk CVEs and CVSS scores of all endpoints, risk categories, risk index, exploitable, vulnerable and internet-facing CVEs, workbench alerts, open cases, endpoint risk distribution (risk score 0, 1–49, 50–69, 70 or more) |
 | TrendAI Vision One - Protection & Patching | Protection gaps, patch times, assessment coverage, legacy OS, outdated and isolated endpoints, agents without contact, scan age, CVEs with high global exploit activity |
 | TrendAI Vision One - Servers | Endpoint services of hosts with label `trendai/endpoint_type:server` |
 | TrendAI Vision One - Clients | Endpoint services of hosts with label `trendai/endpoint_type:desktop` |

@@ -8,7 +8,11 @@ description:
  disconnected) as rate of the endpoints with agent or sensor, {WARN} at 5% and {CRIT} at
  10%; optionally only servers or desktops are rated. Endpoints with outdated agent or
  components are {WARN} from 10%; outdated components count only after a grace period
- (default 1 day, configurable), so pattern rollouts do not raise the rate. Isolated endpoints and other counts are shown. Data comes
+ (default 1 day, configurable), so pattern rollouts do not raise the rate. Isolated
+ endpoints and other counts are shown. The risk distribution counts the endpoints by risk
+ score (0, 1-49, 50-69, 70 or more, matching the default levels of TrendAI Risk Score) and
+ gives the mean risk score of all endpoints, including those with score 0; it does not
+ change the state. Data comes
  from the special agent 'TrendAI Vision One' (Setup > Agents > Other integrations >
  Applications), which queries the Vision One Public API v3.0.
 
