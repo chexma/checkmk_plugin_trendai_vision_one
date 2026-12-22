@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.5.5 - 2026-12-22
+
+- TrendAI Risk Score: real risk scores for all endpoints with agent or sensor. The agent now
+  reads the list of all managed devices (`attackSurfaceDevices`) instead of the high-risk list,
+  which only contains devices with a score of 70 or more; all other endpoints showed "No
+  elevated risk reported" and score 0. The risk distribution and the mean risk score of the
+  service TrendAI Endpoints were wrong for the same reason.
+- **Changed default levels** of TrendAI Risk Score: WARN 70, CRIT 80 (before: 50 and 70).
+  Check your own rules: a WARN level of 50 had no effect before and may now affect most
+  endpoints.
+- Endpoints without a risk score show "No risk score reported" and no longer report score 0.
+- Dashboard Protection & Patching: a list of all endpoints without agent or sensor replaces the
+  top list "Most CVEs with high global exploit activity" (still part of the dashboards Servers
+  and Clients).
+- Dashboard TrendAI Vision One: the title link of "Risk categories" opened an empty search.
+
 ## 2.5.4 - 2026-12-22
 
 - Same content as 2.5.3. The release 2.5.3 on GitHub was published without the MKP file

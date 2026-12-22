@@ -58,7 +58,7 @@ On every piggyback host (one per Vision One endpoint):
 | TrendAI Agent | agent off CRIT; last contact > 1 d / 3 d; last scan > 7 d / 14 d; outdated components (after a grace period of 1 d), update failed, end of life WARN; isolated CRIT |
 | TrendAI EDR Sensor | disconnected or disabled WARN; last contact > 1 d / 3 d |
 | TrendAI Workbench Alerts | open alerts of this host: critical CRIT, high WARN |
-| TrendAI Risk Score | ≥ 50 WARN, ≥ 70 CRIT |
+| TrendAI Risk Score | ≥ 70 WARN, ≥ 80 CRIT |
 | TrendAI Vulnerabilities | WARN by default (CRIT configurable): CVE with high event risk or exploit attempts (high exploit activity and a CVSS threshold can be switched on) |
 
 All thresholds and states can be changed with the check parameter rules
@@ -73,7 +73,7 @@ permission *See packaged dashboards* (granted to all roles by default).
 | Dashboard | Content |
 |---|---|
 | TrendAI Vision One | Current situation: service statistics, top 10 risk scores, high-risk CVEs and CVSS scores of all endpoints, risk categories, risk index, exploitable, vulnerable and internet-facing CVEs, workbench alerts, open cases, endpoint risk distribution (risk score 0, 1–49, 50–69, 70 or more) |
-| TrendAI Vision One - Protection & Patching | Protection gaps, patch times, assessment coverage, legacy OS, outdated and isolated endpoints, agents without contact, scan age, CVEs with high global exploit activity |
+| TrendAI Vision One - Protection & Patching | Protection gaps, patch times, assessment coverage, legacy OS, outdated and isolated endpoints, agents without contact, scan age, list of all endpoints without agent or sensor |
 | TrendAI Vision One - Servers | Endpoint services of hosts with label `trendai/endpoint_type:server` |
 | TrendAI Vision One - Clients | Endpoint services of hosts with label `trendai/endpoint_type:desktop` |
 
@@ -161,7 +161,7 @@ Each data area has its own cache interval; between two queries the agent uses it
 | endpoints | `/v3.0/endpointSecurity/endpoints` | every run |
 | alerts | `/v3.0/workbench/alerts` (open, created in the last 30 days) | every run |
 | cases | `/v3.0/caseManagement/cases` (open) | 5 min |
-| risk | `/v3.0/asrm/highRiskDevices` | 60 min |
+| risk | `/v3.0/asrm/attackSurfaceDevices` (devices with agent or sensor) | 60 min |
 | cves | `/v3.0/asrm/vulnerableDevices` | 60 min |
 | posture | `/v3.0/asrm/securityPosture`, `/v3.0/asrm/internetFacingAssetVulnerabilities` | 60 min |
 | api_keys | `/v3.0/iam/apiKeys` | 6 h |

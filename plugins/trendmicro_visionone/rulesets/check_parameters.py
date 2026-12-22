@@ -525,7 +525,7 @@ def _risk_form() -> Dictionary:
                     title=Title("Risk score"),
                     level_direction=LevelDirection.UPPER,
                     form_spec_template=Float(),
-                    prefill_fixed_levels=DefaultValue((50.0, 70.0)),
+                    prefill_fixed_levels=DefaultValue((70.0, 80.0)),
                 ),
             )
         }

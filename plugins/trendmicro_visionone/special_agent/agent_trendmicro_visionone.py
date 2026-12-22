@@ -476,14 +476,18 @@ def fetch_cases(client: VisionOneClient, cfg: Config) -> list[dict]:
 
 
 def fetch_risk(client: VisionOneClient, _cfg: Config) -> list[dict]:
+    """Risk scores of all devices with agent or sensor. Not highRiskDevices: it only lists
+    devices with a score of 70 or more (same scores)."""
     return [
         {
             "id": (item.get("id") or "").lower(),
             "name": item.get("deviceName") or "",
-            "score": item.get("riskScore"),
+            "score": item.get("latestRiskScore"),
             "os": item.get("os"),
         }
-        for item in client.get_items("/v3.0/asrm/highRiskDevices", {"top": 1000})
+        for item in client.get_items(
+            "/v3.0/asrm/attackSurfaceDevices", {"top": 1000}, "deviceType eq 'With managed agents'"
+        )
     ]
 
 
@@ -920,8 +924,8 @@ def summarize_endpoints(endpoints: Sequence[Mapping[str, Any]], duplicates: int)
     return summary
 
 
-# Risk score bands of the endpoint risk distribution; they match the default levels of the
-# service TrendAI Risk Score (WARN 50, CRIT 70).
+# Risk score bands of the endpoint risk distribution. "high" starts at the default WARN level
+# of the service TrendAI Risk Score, as the high-risk device list of Vision One.
 RISK_BANDS = (("high", 70), ("medium", 50), ("low", 1), ("none", 0))
 
 

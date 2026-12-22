@@ -46,8 +46,7 @@ def check_risk(params: Mapping[str, Any], section: Mapping[str, Any]) -> CheckRe
         yield Result(state=State.OK, summary="No risk data (no agent or sensor installed)")
         return
     if not device or device.get("score") is None:
-        yield Result(state=State.OK, summary="No elevated risk reported")
-        yield Metric("tmv1_risk_score", 0.0, boundaries=(0.0, 100.0))
+        yield Result(state=State.OK, summary="No risk score reported")
         return
     yield from check_levels(
         float(device["score"]),
@@ -64,7 +63,7 @@ check_plugin_trendmicro_visionone_host_risk = CheckPlugin(
     service_name="TrendAI Risk Score",
     discovery_function=discover_if_present("endpoint", "risk"),
     check_function=check_risk,
-    check_default_parameters={"risk_score_levels": ("fixed", (50.0, 70.0))},
+    check_default_parameters={"risk_score_levels": ("fixed", (70.0, 80.0))},
     check_ruleset_name="trendmicro_visionone_risk_score",
 )
 
