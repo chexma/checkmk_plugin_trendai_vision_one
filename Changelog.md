@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.5.4 - 2026-12-22
+
+- Same content as 2.5.3. The release 2.5.3 on GitHub was published without the MKP file
+  (immutable release), use this release instead.
+
 ## 2.5.3 - 2026-12-21
 
 - Risk distribution of the endpoints: the service TrendAI Endpoints counts the endpoints by
